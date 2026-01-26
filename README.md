@@ -35,7 +35,8 @@ For sensitive document scanning, mask by words instead of colors. Colors can be 
 
 ✅ Explicit word-based masking + case-insensitive check + punctuation stripping → safe, reliable, and maintainable.
 
-✅ But how do you treat Emojis like 🐱, 🔥, 😊
+✅ But how do you treat Emojis like 🐱, 🔥, 😊 ? 
+In a context with secret document people never used Emojis. When you testing it's all about the environment that you testing in. If it's not necessary to test emojis dont was´t your time to test Emojis.
 
 
 
@@ -125,6 +126,18 @@ packages in to your project.
 pip install -r requirements.txt
 ```
 ---
+
+## 6. Optional add copilot for Visual Studio Code 
+
+GitHub Copilot helps by suggesting code as you type, making coding faster and easier—especially for beginners learning new concepts.
+
+1. Open Visual Studio Code.
+2. Click on the Extensions icon on the left sidebar (it looks like four small squares).
+3. In the search bar, type GitHub Copilot.
+4. Click Install on GitHub Copilot by GitHub.
+5. After installation, VS Code will ask you to sign in to GitHub—follow the prompts in your browser.
+6. Once signed in, restart VS Code if needed. GitHub Copilot is now ready to use 🎉
+
 
 # 🧪 Test Environment Secure and start the application 
 
