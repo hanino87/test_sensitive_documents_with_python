@@ -40,6 +40,8 @@ It contains:
   <body>
     <h1>Document Secret Scanner</h1>
 
+      
+
     <form method="post" enctype="multipart/form-data">
       <label><strong>Upload Word document (.docx):</strong></label><br><br>
       <input type="file" name="docfile" accept=".docx" required>
@@ -68,6 +70,7 @@ It contains:
           {% endfor %}
         </ul>
       </div>
+      
 
       <div class="section">
         <h2>Document Safety Status</h2>
@@ -86,5 +89,10 @@ It contains:
         {% endif %}
       </div>
     {% endif %}
+
+    <div class="section">
+
+    <a href="/add-secret"> <button>Add Secret Word</button> </a>
+    </div>
   </body>
 </html>

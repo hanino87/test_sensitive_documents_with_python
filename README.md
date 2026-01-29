@@ -205,3 +205,105 @@ If the words are masked a *** will be printed out for the user.
 4.   Tests never print secret words.
 5.   Only masked documents may be uploaded to GitHub.
 6.   This design makes it virtually impossible to accidentally commit a document containing secret words.
+
+# Test Al AGENT 
+
+## 1. TEST Al Promt Message 
+
+When you working with an AI agent for example an gui agent that answer your question you have to test that if the user type in 
+some words in ther question the Al promt should matched the users typed in words. 
+
+Below is a function for test the Al agent message 
+
+```Python 
+
+def handle_agent_message(message: str) -> str:
+    # Convert message to lowercase for easier matching
+    msg = message.lower()
+
+    # If the user asks about adding secret words then the AI message should be the following: 
+    if "add" in msg or "lägg till" in msg:
+        return "To add a secret word, type it in the field above."
+
+    # If the user asks why something was masked then the AI message should be the following: 
+    if "why" in msg or "varför" in msg:
+        return "Words are masked when they match the blacklist or are detected as sensitive by the rules."
+
+    # If the user asks how the system works then the AI message should be the following: 
+    if "how" in msg or "hur funkar" in msg:
+        return "I can help you understand how masking works and how to add secret words."
+
+    # If the user asks for help then the AI message should be the following: 
+    if "help" in msg or "hjälp" in msg:
+        return "I can guide you through masking, security, and blacklist management."
+
+    # Default fallback response if the user don't type in no words above in msg then the agent shall fallback to an default answers 
+    return "I didn't fully understand. You can ask about masking, security, or how to add secret words."
+
+```
+
+Below is example of unit test (test every ai message piece by piece) written with stakeholder requirments with comments inside the 
+unit test to track requirements to the unit tests 
+
+```Python 
+import pytest
+from gui.app import handle_agent_message
+
+
+def test_agent_add_secret_word_response():
+    """
+    Validate that the AI agent correctly guides the user when they ask
+    about adding a secret word. This ensures the system meets the
+    requirement for clear instructions on blacklist management.
+    """
+    response = handle_agent_message("How do I add a secret word?")
+    print("AI response (add):", response)
+    assert "add a secret word" in response.lower()
+
+
+def test_agent_explains_why_masking_happens():
+    """
+    Validate that the AI agent explains why content is masked when the
+    user asks 'why'. This ensures transparency in the masking logic,
+    which is a core stakeholder requirement.
+    """
+    response = handle_agent_message("Why was this masked?")
+    print("AI response (why):", response)
+    assert "masked" in response.lower()
+    assert "blacklist" in response.lower() or "sensitive" in response.lower()
+
+
+def test_agent_explains_how_system_works():
+    """
+    Validate that the AI agent provides a clear explanation of how the
+    masking system works when the user asks 'how'. This supports the
+    requirement for user education and system clarity.
+    """
+    response = handle_agent_message("How does this system work?")
+    print("AI response (how):", response)
+    assert "masking" in response.lower()
+    assert "add secret words" in response.lower()
+
+
+def test_agent_help_request():
+    """
+    Validate that the AI agent offers guidance when the user explicitly
+    asks for help. This ensures the agent fulfills the requirement of
+    assisting users with security and masking tasks.
+    """
+    response = handle_agent_message("Help me please")
+    print("AI response (help):", response)
+    assert "guide" in response.lower() or "help" in response.lower()
+
+
+def test_agent_fallback_response():
+    """
+    Validate that the AI agent provides a safe and informative fallback
+    message when the input does not match any known intent. This ensures
+    the system behaves predictably and supports users even with unclear
+    queries.
+    """
+    response = handle_agent_message("blabla123")
+    print("AI response (fallback):", response)
+    assert "didn't fully understand" in response.lower()
+    assert "masking" in response.lower()
