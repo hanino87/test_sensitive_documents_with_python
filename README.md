@@ -5,8 +5,8 @@ This project is to test sensitive documents in a Python test framework.
 
 # 🧠 Key Takeaways
 
-🧠 Key Takeaways
-1. Masking by Color is Risky
+
+## 1. Masking by Color is Risky
 
 Colors have many shades: light red, dark red, pinkish red, orange-red, etc.
 RGB/ARGB codes differ, even if humans see “red.”
@@ -15,7 +15,8 @@ Implementing color logic adds complexity and increases the risk of missing sensi
 
 Tip: You can use color (like red) as a signal for human review. A human can then decide whether the word should be added to the blacklist or not.
 
-2. Masking by Words is Safer
+## 2. Masking by Words is Safer
+
 Words are explicit and unambiguous.
 Use a blacklist in .env (e.g., secret,password,token).
 Easier to maintain and less likely to miss sensitive information.
@@ -27,7 +28,7 @@ Always consider both lowercase and uppercase letters when checking words:
 "password" in your blacklist should also match "Password", "PASSWORD", "PaSsWoRd", etc.
 Strip surrounding punctuation before matching (Secret., TOKEN!) to ensure consistent masking.
 
-✅ Conclusion: 
+## 3 ✅ Conclusion: 
 
 For sensitive document scanning, mask by words instead of colors. Colors can be used for visual cues, but the masking logic should rely on explicit word detection.
 
@@ -39,8 +40,7 @@ For sensitive document scanning, mask by words instead of colors. Colors can be 
 In a context with secret document people never used Emojis. When you testing it's all about the environment that you testing in. If it's not necessary to test emojis dont was´t your time to test Emojis.
 
 
-
-Follow this steps 
+# Follow step to setup the project 
 
 ---
 
@@ -166,22 +166,36 @@ this is the homepage for the app
 
 ## 1. User Guide to the application 
 
-1. Click on the button “Choose file” and select an word document (.docx).
+This application scans Word documents for sensitive information, masks secret words, and helps you safely upload sanitized files to GitHub.
 
-2. Click the button “Scan Document”
-You will se:
-- The whole word file 
-- The words that ara masked in the word document
-- Document Status: SAFE or NOT SAFE
+## 2. 📄 How to upload a document and add your own secret words 
 
-If document is SAFE then a button is displayed for the user:
-- “Upload masked document to GitHub”
+1. Select a Document
+2. Click the “Choose File” button.
+3. Select a Microsoft Word document (.docx) from your computer.
+4. Add a Secret Word (Optional)
+5. You can manually enter a custom secret word before scanning. Any word you add will be treated as sensitive and automatically masked during the scan.
+6.Click the “Scan Document” button.The application will analyze the file and display:The full content of the Word document All detected and masked secret words
+The Document Status:
+✅ SAFE
+❌ NOT SAFE
 
-- Click on the button to uppload the masked document to GitHub
+7. Upload to GitHub (SAFE documents only) 🚧 Note: GitHub upload functionality is currently under development.
+If the document status is ✅ SAFE, an additional button appears:“Upload Masked Document to GitHub” Click the button to upload the masked version of the document.
 
-👉 The original document that contains the plain text of the secret word will never been upploaded to GitHub.
+⚠️ Important:
+The original document containing unmasked (plain-text) secret words is never uploaded to GitHub. Only the sanitized, masked document is shared.
 
-## 2. Run Unit-test and systemtest 
+
+## 3. 🤖 GUI Assistant
+The application includes a GUI Agent that can guide users through:
+1. Type in words like scanning,secrets,adding and then you will get answers like:
+How the site works
+How to scan documents
+How masking and safety checks function
+This makes it easy for users to understand and use the platform without prior technical knowledge.
+
+## 4. Run Unit-test and systemtest 
 
 ```bash
 pytest -s -v 
